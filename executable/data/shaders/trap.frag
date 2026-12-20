@@ -9,7 +9,7 @@
 
 
 // shader input
-smooth varying vec3 v_v3Strength;   // alpha strength vector
+smooth varying mediump vec3 v_v3Strength;   // alpha strength vector
 
 
 void FragmentMain()

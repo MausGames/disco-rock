@@ -160,7 +160,7 @@ void CBackground::UpdateHoles(const coreUintW iLine, const coreBool* pbIndex)
     constexpr coreUintW iNum  = BACK_BLOCKS_X * BACK_PER_VERTICES;
     constexpr coreUintW iSize = iNum * sizeof(coreFloat);
 
-    // map required area
+    // map required area (without fence)
     coreByte* pData = m_pModel->GetVertexBuffer(1u)->MapWrite(iLine*iSize, iSize, CORE_DATABUFFER_MAP_UNSYNCHRONIZED);
     ASSERT((iLine+1u) * iSize < BACK_TOTAL_INDICES * sizeof(coreFloat))
 
@@ -172,9 +172,6 @@ void CBackground::UpdateHoles(const coreUintW iLine, const coreBool* pbIndex)
 
     // unmap area
     m_pModel->GetVertexBuffer(1u)->Unmap();
-
-    // reset current model object
-    coreModel::Disable(false);
 }
 
 
@@ -275,13 +272,13 @@ void CBackground::LoadGeometry()
 
     // create static vertex buffer
     pBuffer = m_pModel->CreateVertexBuffer(BACK_TOTAL_VERTICES, sizeof(SVertex), pVertexData.data(), CORE_DATABUFFER_STORAGE_STATIC);
-    pBuffer->DefineAttribute(BACK_SHADER_ATTRIBUTE_POSITION_NUM, CORE_VERTEXBUFFER_FORMAT_FLOAT_2X32, 0u, 0u);
-    pBuffer->DefineAttribute(CORE_SHADER_ATTRIBUTE_TEXCOORD_NUM, CORE_VERTEXBUFFER_FORMAT_FLOAT_2X32, 0u, 2u*sizeof(coreFloat));
-    pBuffer->DefineAttribute(BACK_SHADER_ATTRIBUTE_COLOR_NUM,    CORE_VERTEXBUFFER_FORMAT_UNORM_4X8,  0u, 4u*sizeof(coreFloat));
+    pBuffer->DefineAttribute(BACK_SHADER_ATTRIBUTE_POSITION_NUM, CORE_VERTEX_SPEC_FLOAT_2X32, 0u, 0u);
+    pBuffer->DefineAttribute(CORE_SHADER_ATTRIBUTE_TEXCOORD_NUM, CORE_VERTEX_SPEC_FLOAT_2X32, 0u, 2u*sizeof(coreFloat));
+    pBuffer->DefineAttribute(BACK_SHADER_ATTRIBUTE_COLOR_NUM,    CORE_VERTEX_SPEC_UNORM_4X8,  0u, 4u*sizeof(coreFloat));
 
     // create dynamic height data buffer
-    pBuffer = m_pModel->CreateVertexBuffer(BACK_TOTAL_VERTICES, sizeof(coreFloat), m_pfHeight, CORE_DATABUFFER_STORAGE_DYNAMIC);
-    pBuffer->DefineAttribute(BACK_SHADER_ATTRIBUTE_HEIGHT_NUM, CORE_VERTEXBUFFER_FORMAT_FLOAT_1X32, 0u, 0u);
+    pBuffer = m_pModel->CreateVertexBuffer(BACK_TOTAL_VERTICES, sizeof(coreFloat), m_pfHeight, CORE_DATABUFFER_STORAGE_DYNAMIC_PERSISTENT);
+    pBuffer->DefineAttribute(BACK_SHADER_ATTRIBUTE_HEIGHT_NUM, CORE_VERTEX_SPEC_FLOAT_1X32, 0u, 0u);
 
     // create index buffer
     m_pModel->CreateIndexBuffer(BACK_TOTAL_INDICES, sizeof(coreUint16), pIndexData.data(), CORE_DATABUFFER_STORAGE_STATIC);

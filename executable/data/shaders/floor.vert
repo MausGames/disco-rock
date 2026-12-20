@@ -10,15 +10,15 @@
 
 
 // constant values
-const float c_v1GameHeight = -20.0;   // logical height of the dance floor
+const float c_v1GameHeight = -20.0;       // logical height of the dance floor
 
 // vertex attributes
-attribute vec2  a_v2Position;         // position on the grid
-attribute float a_v1Height;           // height value
-attribute vec4  a_v4Color;            // per-vertex color
+attribute vec2  a_v2Position;             // position on the grid
+attribute float a_v1Height;               // height value
+attribute vec4  a_v4Color;                // per-vertex color
 
 // shader output
-smooth varying vec3 v_v3Relative;     // position relative to the viewer
+smooth varying highp vec3 v_v3Relative;   // position relative to the viewer
 
 
 void VertexMain()

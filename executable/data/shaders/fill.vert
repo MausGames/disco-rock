@@ -14,7 +14,7 @@ void VertexMain()
 {
     // transform position (with maximum z-value to override depth testing)
     gl_Position   = coreObject2DPosition();
-    gl_Position.z = 1.0;
+    gl_Position.z = gl_Position.w;
 
 #if (_CORE_QUALITY_) > 1
 

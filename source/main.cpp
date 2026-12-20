@@ -294,7 +294,7 @@ void CoreApp::Move()
         // set camera properties
         const coreVector3 vCamPos =  coreVector3(0.0f,-70.0f,51.0f);
         const coreVector3 vCamDir = -vCamPos.Normalized();
-        const coreVector3 vCamOri =  coreVector3(0.0f, 0.0f, g_bCamUpsideDown ? -1.0f : 1.0f);
+        const coreVector3 vCamOri =  coreVector3(0.0f, 0.0f, NEG(g_bCamUpsideDown));
         Core::Graphics->SetCamera(vCamPos, vCamDir, vCamOri);
 
         // set audio listener (for 3d sound)

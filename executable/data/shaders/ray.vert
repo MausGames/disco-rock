@@ -10,8 +10,8 @@
 
 
 // shader output
-smooth varying float v_v1Intensity;   // lighting intensity (semi-Gouraud shading)
-smooth varying vec3  v_v3ViewNorm;    // view normal
+smooth varying mediump float v_v1Intensity;   // lighting intensity (semi-Gouraud shading)
+smooth varying mediump vec3  v_v3ViewNorm;    // view normal
 
 
 void VertexMain()

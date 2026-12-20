@@ -1487,14 +1487,22 @@ void CMenu::End()
 // reset all relevant shaders after quality changes
 void CMenu::ResetShaders()
 {
+    // unload shaders
+    Core::Manager::Resource->Get("fill.vert")       ->Nullify();
+    Core::Manager::Resource->Get("fill.frag")       ->Nullify();
+    Core::Manager::Resource->Get("floor.vert")      ->Nullify();
+    Core::Manager::Resource->Get("floor.frag")      ->Nullify();
+    Core::Manager::Resource->Get("floor_plate.vert")->Nullify();
+    Core::Manager::Resource->Get("floor_plate.frag")->Nullify();
+
     // reload shader-programs
     Core::Manager::Resource->Get("fill_program")       ->Reload();
     Core::Manager::Resource->Get("floor_program")      ->Reload();
     Core::Manager::Resource->Get("floor_plate_program")->Reload();
 
     // force immediate resource update
-    glFinish();
-    Core::Manager::Resource->UpdateResources();
+    coreSync::Finish();
+    Core::Manager::Resource->UpdateWait();
 }
 
 
@@ -1746,7 +1754,7 @@ void CMenu::FetchTrophiesCallback1(const gjTrophyList& apTrophy, void* pData)
 
     // split trophy description into two even parts
     const coreChar* pcDesc = PRINT("%s", (m_iTrophyStatus & BIT(iNum) || !apTrophy[iNum]->IsSecret()) ? apTrophy[iNum]->GetDescriptionTrue().c_str() : GJ_API_TEXT_SECRET);
-    coreUintW iMid = std::strlen(pcDesc) / 2u;
+    coreUintW iMid = coreStrLen(pcDesc) / 2u;
     while(iMid > 0u && pcDesc[iMid] != ' ') --iMid;
 
     // set trophy description
